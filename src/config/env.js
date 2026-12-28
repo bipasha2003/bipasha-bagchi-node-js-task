@@ -17,6 +17,13 @@ module.exports = {
     secret: process.env.JWT_SECRET,
     expiresIn: process.env.JWT_EXPIRES_IN || '1d',
   },
+  mail: {
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT) || 587,
+    user: process.env.SMTP_USER,
+    password: process.env.SMTP_PASSWORD,
+    from: process.env.MAIL_FROM || 'Clinic <no-reply@clinic.local>',
+  },
   db: {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT) || 3306,
