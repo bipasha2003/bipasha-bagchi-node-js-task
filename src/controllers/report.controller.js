@@ -21,7 +21,7 @@ const findByPatient = async (patientId) => {
 const create = async (req, res) => {
   const { buffer, originalName, extension, mime, size } = req.report;
   const key = `${req.user.id}/${randomUUID()}${extension}`;
-  await storage.save(key, buffer);
+  await storage.save(key, buffer, mime);
 
   let result;
   try {

@@ -20,6 +20,7 @@ module.exports = {
     secret: process.env.JWT_SECRET,
     expiresIn: process.env.JWT_EXPIRES_IN || '1d',
   },
+  useBlobStorage: Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID),
   uploadDir: path.resolve(__dirname, '../..', process.env.UPLOAD_DIR || 'uploads'),
   mail: {
     host: process.env.SMTP_HOST,
@@ -38,7 +39,7 @@ module.exports = {
     dateStrings: ['DATE'],
     allowPublicKeyRetrieval: isLocalDatabase,
     ...(process.env.DB_SSL === 'true' && {
-      ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true },
+      ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true, verifyIdentity: true },
     }),
   },
 };

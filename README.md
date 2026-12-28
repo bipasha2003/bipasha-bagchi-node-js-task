@@ -91,6 +91,26 @@ The API runs at http://localhost:3000/api.
 | `SMTP_USER`, `SMTP_PASSWORD` | Mail server login | Empty |
 | `MAIL_FROM` | Sender of the emails | `Clinic <no-reply@clinic.local>` |
 | `UPLOAD_DIR` | Folder for uploaded reports | `uploads` |
+| `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID` | Stores reports in Vercel Blob instead of `UPLOAD_DIR`. Vercel sets these when a Blob store is connected | Empty |
+
+## Deploy to Vercel
+
+Vercel runs the API, a hosted MySQL-compatible database such as TiDB Cloud holds the data, and a private Vercel Blob store holds the reports.
+
+1. Create the database, then save its `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` and `DB_SSL=true`, along with a new `JWT_SECRET`, in a file named `.env.production`. Git ignores this file.
+2. Create the tables:
+
+   ```bash
+   node --env-file=.env.production scripts/migrate.js
+   ```
+
+3. Import this repository in Vercel and add the same variables and the `SMTP_*` and `MAIL_FROM` values in the project settings.
+4. Create a **private** Blob store in the project's Storage tab and connect it to the project.
+5. Redeploy so that the new settings are used.
+
+[vercel.json](vercel.json) runs the API in Singapore. Change `regions` to match the region of your database.
+
+**File size on Vercel:** Vercel rejects requests over 4.5 MB on its free plan, so reports between about 4.5 MB and 5 MB only work with Docker or a regular server.
 
 ## API
 

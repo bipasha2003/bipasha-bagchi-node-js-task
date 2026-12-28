@@ -7,7 +7,7 @@ const search = async (req, res) => {
     `SELECT u.id, u.name, d.specialization
      FROM doctors d
      JOIN users u ON u.id = d.user_id
-     WHERE d.specialization LIKE ?
+     WHERE LOWER(d.specialization) LIKE LOWER(?)
      ORDER BY u.name, u.id`,
     [`%${specialization}%`]
   );
