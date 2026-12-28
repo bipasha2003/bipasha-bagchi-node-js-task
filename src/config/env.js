@@ -1,14 +1,22 @@
 require('dotenv').config({ quiet: true });
 
-const required = ['DB_HOST', 'DB_USER', 'DB_NAME'];
+const required = ['DB_HOST', 'DB_USER', 'DB_NAME', 'JWT_SECRET'];
 const missing = required.filter((key) => !process.env[key]);
 
 if (missing.length) {
   throw new Error(`Missing environment variables: ${missing.join(', ')}`);
 }
 
+if (process.env.JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET must be at least 32 characters');
+}
+
 module.exports = {
   port: Number(process.env.PORT) || 3000,
+  jwt: {
+    secret: process.env.JWT_SECRET,
+    expiresIn: process.env.JWT_EXPIRES_IN || '1d',
+  },
   db: {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT) || 3306,
