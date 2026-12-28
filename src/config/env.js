@@ -12,6 +12,8 @@ if (process.env.JWT_SECRET.length < 32) {
   throw new Error('JWT_SECRET must be at least 32 characters');
 }
 
+const isLocalDatabase = ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST);
+
 module.exports = {
   port: Number(process.env.PORT) || 3000,
   jwt: {
@@ -34,6 +36,7 @@ module.exports = {
     database: process.env.DB_NAME,
     timezone: 'Z',
     dateStrings: ['DATE'],
+    allowPublicKeyRetrieval: isLocalDatabase,
     ...(process.env.DB_SSL === 'true' && {
       ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true },
     }),
